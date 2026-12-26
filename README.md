@@ -7,7 +7,7 @@
 | Mod | What it does | Version |
 | --- | --- | --- |
 | [Grid: Smart Rename](bitwig-grid-smart-rename/) | Keeps the shared part of the names editable when several Grid modules are selected | 0.1.0, [released](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-smart-rename-v0.1.0) |
-| [Grid: Blueprints](bitwig-grid-blueprints/) | Saves selections of Grid modules, with a preview, to paste into any Grid | 0.1.0, [released](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-blueprints-v0.1.0) |
+| [Grid: Blueprints](bitwig-grid-blueprints/) | Saves selections of Grid modules, with a preview, to paste into any Grid | 0.1.1, [released](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-blueprints-v0.1.1) |
 | [Grid: Containers](bitwig-grid-containers/) | Collapses Grid modules into one module with its own jacks and knobs | 0.1.0, [released](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-containers-v0.1.0) |
 
 All three are built against Bitwig Studio 6.1.4 on macOS.

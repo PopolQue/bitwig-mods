@@ -19,7 +19,6 @@ import patchbaymods.gridblueprints.BlueprintLibrary.Entry;
 public final class BlueprintsActions implements ActionProvider {
     static final Bml.Mod MOD = Bml.mod("grid-blueprints");
     private static final DateTimeFormatter AUTO_NAME = DateTimeFormatter.ofPattern("'Blueprint' yyyy-MM-dd HH-mm-ss");
-    private static int devSelect = -1;
 
     public BlueprintsActions() {}
 
@@ -34,17 +33,6 @@ public final class BlueprintsActions implements ActionProvider {
                 .in(Menu.selection("module"))
                 .category("grid_blueprints")
                 .onRun(context -> copyLast());
-        actions.action("grid_blueprints_dev_select_first", "Blueprints: Dev Select First")
-                .onRun(context -> {
-                    try {
-                        List<Entry> all = library().scan();
-                        if (all.isEmpty()) return;
-                        devSelect = (devSelect + 1) % all.size();
-                        BrowserView.selectAll(all.get(devSelect).file());
-                    } catch (java.io.IOException e) {
-                        MOD.log("dev select failed", e);
-                    }
-                });
     }
 
     static BlueprintLibrary library() {

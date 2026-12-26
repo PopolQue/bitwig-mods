@@ -3,7 +3,7 @@
   "mod": {
     "id": "grid-blueprints",
     "name": "Grid: Blueprints",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "PopolQue",
     "description": "Save Grid module selections as blueprints, browse them with a preview, and copy one to the clipboard to paste into any Note, FX or Poly Grid.",
     "area": "Grid",
