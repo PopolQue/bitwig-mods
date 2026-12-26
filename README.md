@@ -2,7 +2,7 @@
 
 [Patchbay](https://github.com/shaboogen-dev/Patchbay) mods for the Grid in Bitwig Studio. Not official: not made or supported by Bitwig.
 
-![The three mods in Bitwig's Grid: two oscillators renamed together, a Container opened in its own window, and the Blueprints panel](images/overview.png)
+![The three mods in Bitwig's Grid: two oscillators renamed together, a Container opened in its own window, and the Blueprints panel with a preview of the selected blueprint](images/overview.png)
 
 | Mod | What it does | Version |
 | --- | --- | --- |
