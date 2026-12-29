@@ -22,6 +22,7 @@ import bitwig.obf.iok; // a colour (red, green, blue, alpha)
 import com.bitwig.base.geom.LWw; // an orientation (cfM: horizontal, MRY: vertical)
 import com.bitwig.base.geom.SYo; // a size (MRY(): unlimited)
 import com.bitwig.flt.document.core.master.device.rSf; // a Grid module (Hnt: its name as shown)
+import com.bitwig.flt.widget.core.device.Ar; // the canvas's cable layer (MRY: register a jack)
 import com.bitwig.flt.widget.core.device.DyG; // Bitwig's module widget (static cfM: cells to widget units)
 import com.bitwig.flt.widget.core.device.LCG; // a jack: registers itself with the cable layer when attached
 
@@ -38,6 +39,8 @@ final class ContainerFace extends dnF {
     private dWb column; // the face's content, for measuring overflow
     private final java.util.List<dve> knobCells = new java.util.ArrayList<>(); // for measuring, once attached
     private final java.util.List<dut> knobLabels = new java.util.ArrayList<>(); // the labels under the knobs, in knob order
+
+    private final List<LCG> jacks = new ArrayList<>(); // the jacks shown now
 
     ContainerFace(rSf module) {
         super();
@@ -97,6 +100,7 @@ final class ContainerFace extends dnF {
     private dWb build(List<Jack> inputs, List<Jack> outputs, List<GridAccess.Knob> knobs, long cellW, Runnable open, Runnable choose, Runnable unpack) {
         knobCells.clear();
         knobLabels.clear();
+        jacks.clear();
         long cellWU = cellW > 0 ? units(cellW) : cellW; // the cells are sized in scale-free units
         dWb column = dWb.UNj(3);
         dWb title = new FillRow();
@@ -109,13 +113,13 @@ final class ContainerFace extends dnF {
         for (int i = 0; i < Math.max(inputs.size(), outputs.size()); i++) {
             dWb row = new FillRow();
             if (i < inputs.size()) {
-                row.cfM(jack(inputs.get(i).port()), 0f);
+                row.cfM(shown(jack(inputs.get(i).port())), 0f);
                 row.cfM(dut.TMF(inputs.get(i).label()), 0f);
             }
             row.cfM(new FillRow(), 1f); // pushes the output to the right edge
             if (i < outputs.size()) {
                 row.cfM(dut.TMF(outputs.get(i).label()), 0f);
-                row.cfM(jack(outputs.get(i).port()), 0f);
+                row.cfM(shown(jack(outputs.get(i).port())), 0f);
             }
             column.cfM(row, 0f);
         }
@@ -207,7 +211,22 @@ final class ContainerFace extends dnF {
         return button;
     }
 
-    static dve jack(MN1 port) {
+    private LCG shown(LCG jack) {
+        jacks.add(jack);
+        return jack;
+    }
+
+    /**
+     * Another jack left the cable layer. An output's cables go to the one jack registered for its port, and in some Bitwig
+     * versions (6.0, 6.1.1) a hidden module's own jack takes that entry with it: registers ours for the same port again.
+     */
+    void jackLeft(Ar cables, LCG gone) {
+        for (LCG jack : jacks) {
+            if (jack != gone && jack.LEd() == gone.LEd() && jack.TMF(Ar.class) == cables) cables.MRY(jack);
+        }
+    }
+
+    static LCG jack(MN1 port) {
         LCG jack = LCG.dEI();
         jack.Hnt(port);
         if (port.QNk().getValue() instanceof AlY own) { // QNk: the port's colour; the cable takes the jack's

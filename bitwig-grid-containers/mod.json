@@ -3,7 +3,7 @@
   "mod": {
     "id": "grid-containers",
     "name": "Grid: Containers",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "author": "PopolQue",
     "description": "Collapse Grid modules into a Container with its own I/O ports and up to 8 macros, and unpack them again.",
     "area": "Grid",

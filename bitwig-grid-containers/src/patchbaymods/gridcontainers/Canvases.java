@@ -26,6 +26,7 @@ import com.bitwig.base.geom.OLR; // a position
 import com.bitwig.flt.document.core.master.device.IcG; // a Grid's module graph (hUR: its observable module list)
 import com.bitwig.flt.document.core.master.device.rSf; // a Grid module
 import com.bitwig.flt.widget.core.device.Ar; // the canvas's cable layer (jbi: repaint)
+import com.bitwig.flt.widget.core.device.LCG; // a jack
 import com.bitwig.flt.widget.core.device.kUM; // the Grid editor canvas (MJs: its graph; nfq: its selection)
 
 /**
@@ -416,6 +417,16 @@ final class Canvases {
         if (!(port != null && port.IwV(rSf.class) instanceof rSf m) || m.sut() == null) return;
         Graph known = GRAPHS.get(m.sut());
         if (known != null && !known.containers.isEmpty()) schedule(m.sut());
+    }
+
+    /** A jack left a canvas's cable layer, e.g. because its module is hidden now: the containers keep theirs for its port. */
+    static void jackLeft(Ar cables, LCG jack) {
+        for (List<WeakReference<ContainerFace>> faces : FACES.values()) {
+            for (WeakReference<ContainerFace> r : faces) {
+                ContainerFace face = r.get();
+                if (face != null) face.jackLeft(cables, jack);
+            }
+        }
     }
 
     /** Selects a module in the open editors that can show it: the patch, or the window of the container holding it. */

@@ -25,6 +25,7 @@ import com.bitwig.flt.document.core.master.device.IcG; // a Grid's module graph
 import com.bitwig.flt.document.core.master.device.Vzt; // base of module containers (cfM(List): deletes modules)
 import com.bitwig.flt.document.core.master.device.rSf; // a Grid module
 import com.bitwig.flt.packaging.core.Wkj; // Bitwig's package registry
+import com.bitwig.flt.widget.core.device.Ar; // the canvas's cable layer (Hnt: a jack leaves)
 import com.bitwig.flt.widget.core.device.DyG; // Bitwig's module widget (cfM(Qvs): builds its face)
 import com.bitwig.flt.widget.core.device.LCG; // a jack (LEd: its port; cfM(led): its input's source changed)
 import com.bitwig.flt.widget.core.device.NIj; // a cable drag from one jack to another
@@ -207,6 +208,16 @@ public final class Hooks {
             Canvases.connectionChanged(jack.LEd());
         } catch (Throwable t) {
             ContainerActions.MOD.log("could not follow a connection", t);
+        }
+    }
+
+    /** A jack is gone from a canvas; the container showing its module's port still needs the cable drawn. */
+    @Hook(target = Ar.class, method = "Hnt(Lcom/bitwig/flt/widget/core/device/LCG;)V", at = At.BEFORE_RETURN, id = "jack-left")
+    public static void jackLeft(@This Ar cables, @Arg(0) LCG jack) {
+        try {
+            Canvases.jackLeft(cables, jack);
+        } catch (Throwable t) {
+            ContainerActions.MOD.log("could not keep a container's cable", t);
         }
     }
 
