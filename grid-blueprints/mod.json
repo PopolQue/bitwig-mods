@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "grid-blueprints",
-    "name": "Grid: Blueprints",
-    "version": "0.1.1",
+    "name": "Other: Grid Blueprints",
+    "version": "0.1.2",
     "author": "PopolQue",
     "description": "Save Grid module selections as blueprints, browse them with a preview, and copy one to the clipboard to paste into any Note, FX or Poly Grid.",
     "area": "Grid",
@@ -52,8 +52,20 @@
   ],
   "requires": [
     {
+      "id": "action-menu-composition-framework",
+      "min_version": "0.9.0-dev.4"
+    },
+    {
       "id": "notifications-framework",
       "min_version": "0.3.0-dev.1"
+    },
+    {
+      "id": "panel-management-framework",
+      "min_version": "0.3.0-dev.8"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
     }
   ]
 }

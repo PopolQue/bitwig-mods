@@ -4,7 +4,7 @@ A [Patchbay](https://github.com/shaboogen-dev/Patchbay) mod for Bitwig Studio.
 
 Save any selection of Grid modules as a blueprint, browse your blueprints with a preview of their modules, and copy one to the clipboard to paste it into any Note Grid, FX Grid or Poly Grid with Bitwig's own paste.
 
-**Status:** `0.1.1`. Built for and tested on Bitwig Studio 6.1.4 (macOS).
+**Status:** `0.1.2`. Built for and tested on Bitwig Studio 6.1.4 (macOS).
 
 What it does:
 
@@ -26,7 +26,7 @@ Blueprints are plain `.gridbp` files in the mod's library folder (`~/Library/App
 
 ## Install
 
-1. Download `grid-blueprints-0.1.1.zip` from the [0.1.1 release](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-blueprints-v0.1.1).
+1. Download `grid-blueprints-0.1.2.zip` from the [0.1.2 release](https://github.com/PopolQue/bitwig-mods/releases/tag/grid-blueprints-v0.1.2).
 2. Drop the ZIP onto the Patchbay window (or use **Add Mod…**).
 3. Make sure **Framework: Actions and Menus**, **Framework: Notifications**, **Framework: Panels** and **Framework: Settings** are installed and enabled in Patchbay.
 4. Start Bitwig Studio from Patchbay.

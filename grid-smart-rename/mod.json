@@ -2,8 +2,8 @@
   "manifest_version": 2,
   "mod": {
     "id": "grid-smart-rename",
-    "name": "Grid: Smart Rename for Multi-selection",
-    "version": "0.1.0",
+    "name": "Other: Grid Smart Rename",
+    "version": "0.1.1",
     "author": "PopolQue",
     "description": "Keeps the shared part of multi-selected names editable instead of showing (mixed).",
     "area": "Grid",
@@ -37,6 +37,10 @@
     {
       "id": "notifications-framework",
       "min_version": "0.3.0-dev.1"
+    },
+    {
+      "id": "preferences-composition-framework",
+      "min_version": "1.0.0"
     }
   ]
 }
