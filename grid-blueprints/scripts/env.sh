@@ -14,9 +14,28 @@ BITWIG_JAR="$BITWIG_APP/Contents/Java/bitwig.jar"
 LIBS_JAR="$BITWIG_APP/Contents/Java/libs.jar"
 BITWIG_SHA256=5c2b1895bbb9e7d08d9216de421985bb1f24b2ee62762c9451b4fe847df2469f
 
-# Patchbay / BML install (tester release)
-BML=${BML:-$(ls -d "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos 2>/dev/null | sort | tail -n 1)}
-KIT="$BML/modkit"
+# Patchbay install (override by exporting PATCHBAY=/path/to/Patchbay-1.0.0-macos)
+if [ -z "${PATCHBAY:-}" ]; then
+  if [ -n "${BML:-}" ]; then
+    PATCHBAY="$BML"
+  else
+    PATCHBAY=$(ls -d \
+      "$HOME/Library/Application Support/PatchbayLauncher/installs"/Patchbay-*-macos \
+      "$HOME/Applications"/Patchbay-*-macos \
+      "$HOME/Downloads"/Patchbay-*-macos \
+      "$HOME/Library/Application Support/PatchbayLauncher/installs"/BML-*-macos \
+      2>/dev/null | sort | tail -n 1 || true)
+  fi
+fi
+BML="$PATCHBAY"
+KIT="$PATCHBAY/modkit"
+if [ -f "$KIT/patchbay-modkit.jar" ]; then
+  MODKIT_JAR="$KIT/patchbay-modkit.jar"
+  API_JAR="$KIT/patchbay-api.jar"
+else
+  MODKIT_JAR="$KIT/bml-modkit.jar"
+  API_JAR="$KIT/bml-api.jar"
+fi
 JARSEARCH="$BML/docs/sdk/jarsearch.py"
 
 BUILD="$ROOT/build"

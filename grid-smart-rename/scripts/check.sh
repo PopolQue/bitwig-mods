@@ -8,7 +8,8 @@ set -eu
 CHECK="$BUILD/check"
 rm -rf "$CHECK"; mkdir -p "$CHECK/install" "$CHECK/mods"
 cp -R "$BML/loader" "$CHECK/install/loader"
-mkdir -p "$CHECK/install/maps" && cp -R "$BML/maps/macos-6.1.4-map1" "$CHECK/install/maps/"
+[ -d "$BML/maps/macos-6.1.4-map1" ] || { echo "missing map pack $BML/maps/macos-6.1.4-map1; import the macOS 6.1.4 map pack in Patchbay" >&2; exit 1; }
+mkdir -p "$CHECK/install/maps" "$CHECK/home/Library/Application Support" && cp -R "$BML/maps/macos-6.1.4-map1" "$CHECK/install/maps/"
 cp -R "$OUT" "$CHECK/mods/$MOD_ID"
 # Every mod it needs, transitively (classpath_mods, requires, registration consumers): from out/ if built here, else the BML install
 for id in $(python3 -I -c '
@@ -29,5 +30,5 @@ while todo:
 print(" ".join(sorted(seen)))' "$ROOT" "$BML" "$MOD_DIR"); do
   if [ -d "$ROOT/out/$id" ]; then cp -R "$ROOT/out/$id" "$CHECK/mods/$id"; else cp -R "$BML/mods/$id" "$CHECK/mods/$id"; fi
 done
-sh "$CHECK/install/loader/prepare-mod.sh" "$BITWIG_APP/Contents/Java" "$CHECK/mods" 2>&1 | tee "$CHECK/prepare.log" | tail -n 25
+HOME="$CHECK/home" PATCHBAY_JAVA="$JAVA" JAVA_TOOL_OPTIONS="-Duser.home=$CHECK/home" sh "$CHECK/install/loader/prepare-mod.sh" "$BITWIG_APP/Contents/Java" "$CHECK/mods" 2>&1 | tee "$CHECK/prepare.log" | tail -n 25
 grep -q '^PREPARE_OK' "$CHECK/prepare.log"

@@ -3,8 +3,9 @@
   "mod": {
     "id": "grid-smart-rename",
     "name": "Other: Grid Smart Rename",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "author": "PopolQue",
+    "homepage": "https://github.com/PopolQue/bitwig-mods/tree/main/grid-smart-rename",
     "description": "Keeps the shared part of multi-selected names editable instead of showing (mixed).",
     "area": "Grid",
     "tags": [

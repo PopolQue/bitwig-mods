@@ -3,8 +3,9 @@
   "mod": {
     "id": "grid-blueprints",
     "name": "Other: Grid Blueprints",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "author": "PopolQue",
+    "homepage": "https://github.com/PopolQue/bitwig-mods/tree/main/grid-blueprints",
     "description": "Save Grid module selections as blueprints, browse them with a preview, and copy one to the clipboard to paste into any Note, FX or Poly Grid.",
     "area": "Grid",
     "tags": [

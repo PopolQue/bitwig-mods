@@ -16,7 +16,8 @@ ZIP="$ROOT/releases/$MOD_ID-$VERSION.zip"
 RCHECK="$BUILD/release-check"
 rm -rf "$RCHECK"; mkdir -p "$RCHECK/install" "$RCHECK/mods"
 cp -R "$BML/loader" "$RCHECK/install/loader"
-mkdir -p "$RCHECK/install/maps" && cp -R "$BML/maps/macos-6.1.4-map1" "$RCHECK/install/maps/"
+[ -d "$BML/maps/macos-6.1.4-map1" ] || { echo "missing map pack $BML/maps/macos-6.1.4-map1; import the macOS 6.1.4 map pack in Patchbay" >&2; exit 1; }
+mkdir -p "$RCHECK/install/maps" "$RCHECK/home/Library/Application Support" && cp -R "$BML/maps/macos-6.1.4-map1" "$RCHECK/install/maps/"
 python3 -I -m zipfile -e "$ZIP" "$RCHECK/mods"
 
 for id in $(python3 -I -c '
@@ -37,5 +38,5 @@ print(" ".join(sorted(seen)))' "$BML" "$RCHECK/mods/$MOD_ID"); do
   cp -R "$BML/mods/$id" "$RCHECK/mods/$id"
 done
 
-sh "$RCHECK/install/loader/prepare-mod.sh" "$BITWIG_APP/Contents/Java" "$RCHECK/mods" 2>&1 | tee "$RCHECK/prepare.log" | tail -n 25
+HOME="$RCHECK/home" PATCHBAY_JAVA="$JAVA" JAVA_TOOL_OPTIONS="-Duser.home=$RCHECK/home" sh "$RCHECK/install/loader/prepare-mod.sh" "$BITWIG_APP/Contents/Java" "$RCHECK/mods" 2>&1 | tee "$RCHECK/prepare.log" | tail -n 25
 grep -q '^PREPARE_OK' "$RCHECK/prepare.log"

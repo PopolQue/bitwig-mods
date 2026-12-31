@@ -2,8 +2,8 @@
   "release": 21,
   "kit": true,
   "classpath_mods": [
-    "action-menu-composition-framework@0.9.0-dev.4",
-    "notifications-framework@0.3.0-dev.1",
-    "panel-management-framework@0.3.0-dev.8"
+    "action-menu-composition-framework@1.0.0",
+    "notifications-framework@1.0.0",
+    "panel-management-framework@1.0.0"
   ]
 }

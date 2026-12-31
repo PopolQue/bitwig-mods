@@ -3,8 +3,9 @@
   "mod": {
     "id": "grid-containers",
     "name": "Other: Grid Containers",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "author": "PopolQue",
+    "homepage": "https://github.com/PopolQue/bitwig-mods/tree/main/grid-containers",
     "description": "Collapse Grid modules into a Container with its own I/O ports and up to 8 macros, and unpack them again.",
     "area": "Grid",
     "tags": [
